@@ -994,6 +994,44 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     color:var(--amber)
 }
 
+/* =====================================
+   MOTORY - LOGO PRINCIPAL
+===================================== */
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 12px;
+}
+
+.brand-logo {
+    display: block;
+    width: 100%;
+    max-width: 205px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* =====================================
+   MOTORY - VOITURE ET MOTO SIDEBAR
+===================================== */
+
+.outline-car {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer-illustration {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    object-fit: contain;
+}
+
 @media(max-width:1200px) {
     .stats {
         grid-template-columns:repeat(2,1fr)
