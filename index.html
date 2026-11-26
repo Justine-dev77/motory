@@ -1,4 +1,169 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050607"><meta name="description" content="Motory — votre carnet d'entretien automobile privé"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><title>Motory — Mon garage</title></head><body>
-<div class="app-shell"><aside class="sidebar"><div class="brand"><div class="brand-mark"><svg viewBox="0 0 220 38" fill="none" aria-hidden="true"><path d="M5 29 C42 8 73 7 103 16 C133 4 173 7 215 27" stroke="#159aff" stroke-width="3" stroke-linecap="round"/><path d="M34 28 L53 18 L119 18 L145 29" stroke="#70d9ff" stroke-width="1.4" opacity=".8"/></svg></div><div class="brand-name">MOTORY<span>.</span></div><div class="brand-sub">CARNET D'ENTRETIEN</div><div class="brand-tag">AUTO & MOTO</div></div><nav class="navigation" id="nav"><button class="nav-link active" data-page="dashboard"><span data-icon="layout-dashboard"></span> Tableau de bord</button><button class="nav-link" data-page="garage"><span data-icon="car-front"></span> Mon garage</button><button class="nav-link" data-page="maintenance"><span data-icon="wrench"></span> Entretiens</button><button class="nav-link" data-page="repairs"><span data-icon="triangle-alert"></span> Réparations</button><button class="nav-link" data-page="documents"><span data-icon="file-text"></span> Documents</button><button class="nav-link" data-page="expenses"><span data-icon="wallet"></span> Dépenses</button><button class="nav-link" data-page="backup"><span data-icon="cloud-upload"></span> Sauvegarde</button></nav><div class="sidebar-bottom"><div class="outline-car"><svg viewBox="0 0 280 110" fill="none" aria-hidden="true"><path d="M13 78 26 50 66 40 89 18 192 18 217 42 258 50 271 78 256 91 24 91Z" stroke="#7d9fbf" stroke-width="1.5"/><path d="M90 22 72 44 211 44 190 22Z" stroke="#7d9fbf"/><path d="M27 66 91 70 74 82 22 80 M253 66 189 70 206 82 258 80" stroke="#199dff" stroke-width="4" stroke-linecap="round"/><path d="M105 74H176M118 85H164" stroke="#486079"/></svg></div><div class="sidebar-foot">TON GARAGE. TON HISTOIRE.<br><small>100 % local · sans compte</small></div></div></aside>
-<div class="main-column"><header class="topbar"><button id="menuToggle" class="icon-button mobile-menu" aria-label="Afficher le menu"><span data-icon="menu"></span></button><div class="greeting"><span class="eyebrow">VOTRE ESPACE AUTOMOBILE</span><h1 id="pageTitle">Tableau de bord</h1><p id="pageSubtitle">Votre garage, sous contrôle.</p></div><div class="top-actions"><span class="privacy"><span class="privacy-dot"></span> DONNÉES PRIVÉES</span><button class="icon-button" id="quickBackup" title="Exporter la sauvegarde" aria-label="Exporter les données"><span data-icon="download"></span></button><button class="icon-button" id="openSettings" title="À propos" aria-label="À propos"><span data-icon="settings"></span></button></div></header><main id="content" class="content"></main><footer class="footer">MOTORY <span>© 2026</span> <span>•</span> Les données restent sur cet appareil jusqu'à leur export.</footer></div></div>
-<div id="modal" class="modal-backdrop hidden" role="presentation"><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-heading"><div><span class="eyebrow">MOTORY / GARAGE</span><h2 id="modalTitle">Ajouter</h2></div><button class="icon-button" id="closeModal" aria-label="Fermer"><span data-icon="x"></span></button></div><div id="modalBody"></div></div></div><div id="toast" class="toast" role="status" aria-live="polite"></div><input type="file" id="importInput" accept="application/json,.json" hidden><script src="app.js" defer></script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#050607">
+    <meta name="description" content="Motory — votre carnet d'entretien automobile privé">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <title>
+        Motory — Mon garage
+    </title>
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">
+                <svg viewBox="0 0 220 38" fill="none" aria-hidden="true">
+                    <path d="M5 29 C42 8 73 7 103 16 C133 4 173 7 215 27" stroke="#159aff" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M34 28 L53 18 L119 18 L145 29" stroke="#70d9ff" stroke-width="1.4" opacity=".8"/>
+                </svg>
+            </div>
+            <div class="brand-name">
+                MOTORY
+                <span>
+              .
+            </span>
+            </div>
+            <div class="brand-sub">
+                CARNET D'ENTRETIEN
+            </div>
+            <div class="brand-tag">
+                AUTO & MOTO
+            </div>
+        </div>
+        <nav class="navigation" id="nav">
+            <button class="nav-link active" data-page="dashboard">
+            <span data-icon="layout-dashboard">
+            </span>
+                Tableau de bord
+            </button>
+            <button class="nav-link" data-page="garage">
+            <span data-icon="car-front">
+            </span>
+                Mon garage
+            </button>
+            <button class="nav-link" data-page="maintenance">
+            <span data-icon="wrench">
+            </span>
+                Entretiens
+            </button>
+            <button class="nav-link" data-page="repairs">
+            <span data-icon="triangle-alert">
+            </span>
+                Réparations
+            </button>
+            <button class="nav-link" data-page="documents">
+            <span data-icon="file-text">
+            </span>
+                Documents
+            </button>
+            <button class="nav-link" data-page="expenses">
+            <span data-icon="wallet">
+            </span>
+                Dépenses
+            </button>
+            <button class="nav-link" data-page="backup">
+            <span data-icon="cloud-upload">
+            </span>
+                Sauvegarde
+            </button>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="outline-car">
+                <svg viewBox="0 0 280 110" fill="none" aria-hidden="true">
+                    <path d="M13 78 26 50 66 40 89 18 192 18 217 42 258 50 271 78 256 91 24 91Z" stroke="#7d9fbf" stroke-width="1.5"/>
+                    <path d="M90 22 72 44 211 44 190 22Z" stroke="#7d9fbf"/>
+                    <path d="M27 66 91 70 74 82 22 80 M253 66 189 70 206 82 258 80" stroke="#199dff" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M105 74H176M118 85H164" stroke="#486079"/>
+                </svg>
+            </div>
+            <div class="sidebar-foot">
+                TON GARAGE. TON HISTOIRE.
+                <br>
+                <small>
+                    100 % local · sans compte
+                </small>
+            </div>
+        </div>
+    </aside>
+    <div class="main-column">
+        <header class="topbar">
+            <button id="menuToggle" class="icon-button mobile-menu" aria-label="Afficher le menu">
+            <span data-icon="menu">
+            </span>
+            </button>
+            <div class="greeting">
+            <span class="eyebrow">
+              VOTRE ESPACE AUTOMOBILE
+            </span>
+                <h1 id="pageTitle">
+                    Tableau de bord
+                </h1>
+                <p id="pageSubtitle">
+                    Votre garage, sous contrôle.
+                </p>
+            </div>
+            <div class="top-actions">
+            <span class="privacy">
+              <span class="privacy-dot">
+              </span>
+              DONNÉES PRIVÉES
+            </span>
+                <button class="icon-button" id="quickBackup" title="Exporter la sauvegarde" aria-label="Exporter les données">
+              <span data-icon="download">
+              </span>
+                </button>
+                <button class="icon-button" id="openSettings" title="À propos" aria-label="À propos">
+              <span data-icon="settings">
+              </span>
+                </button>
+            </div>
+        </header>
+        <main id="content" class="content">
+        </main>
+        <footer class="footer">
+            MOTORY
+            <span>
+            © 2026
+          </span>
+            <span>
+            •
+          </span>
+            Les données restent sur cet appareil jusqu'à leur export.
+        </footer>
+    </div>
+</div>
+<div id="modal" class="modal-backdrop hidden" role="presentation">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-heading">
+            <div>
+            <span class="eyebrow">
+              MOTORY / GARAGE
+            </span>
+                <h2 id="modalTitle">
+                    Ajouter
+                </h2>
+            </div>
+            <button class="icon-button" id="closeModal" aria-label="Fermer">
+            <span data-icon="x">
+            </span>
+            </button>
+        </div>
+        <div id="modalBody">
+        </div>
+    </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite">
+</div>
+<input type="file" id="importInput" accept="application/json,.json" hidden>
+<script src="app.js" defer>
+</script>
+</body>
+</html>
