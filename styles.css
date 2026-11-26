@@ -1032,6 +1032,35 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     object-fit: contain;
 }
 
+/* =========================================
+   MOTORY - PAGE SAUVEGARDE
+   Icône de confidentialité
+========================================= */
+
+.backup-grid + .notice svg {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+/* =========================================
+   MOTORY - FENÊTRE À PROPOS
+   Correction de l'icône de confidentialité
+========================================= */
+
+#modalBody .notice svg {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+
 @media(max-width:1200px) {
     .stats {
         grid-template-columns:repeat(2,1fr)
